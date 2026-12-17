@@ -1,41 +1,26 @@
-import { BrainGame } from '../src/cli.js';
-import readlineSync from 'readline-sync'; 
-const name = BrainGame();
-export function BrainEven() {
-    console.log('Question: 15')
-    const answer = readlineSync.question('Your answer is: ') .toLowerCase();
-    if (answer === "no") {
-        console.log("Correct!");
-    }
-    else {
-        console.log(`'${answer}' is wrong answer ;(. Correct answer was 'no'.`),
-        console.log(`Let's try again, ${name}`);
-        return false;
-    }
+#!/usr/bin/env node
+import readlineSync from 'readline-sync';
+
+const isEven = (n) => n % 2 === 0;
+
+console.log('Welcome to the Brain Games!');
+const name = readlineSync.question('May I have your name? ');
+console.log(`Hello, ${name}!`);
+console.log('Answer "yes" if the number is even, otherwise answer "no".');
+
+let correct = 0;
+while (correct < 3) {
+  const n = Math.floor(Math.random() * 100) + 1;
+  console.log(`Question: ${n}`);
+  const answer = readlineSync.question('Your answer: ').toLowerCase();
+  const expected = isEven(n) ? 'yes' : 'no';
+  if (answer === expected) {
+    console.log('Correct!');
+    correct += 1;
+  } else {
+    console.log(`'${answer}' is wrong answer ;(. Correct answer was '${expected}'.`);
+    console.log(`Let's try again, ${name}!`);
+    process.exit(0);
+  }
 }
-export function BrainEvenRaundTwo() {
-    console.log('Question: 6')
-    const answer = readlineSync.question('Your answer is: ') .toLowerCase();
-    if (answer === "yes"){ 
-        console.log("Correct!");
-    }
-    else {
-        console.log(`'${answer}' is wrong answer ;(. Correct answer was 'yes'.`),
-        console.log(`Let's try again, ${name}`);
-        return false;
-    }
-}
-export function BrainEvenRaundThree() {
-    console.log('Question: 7')
-    const answer = readlineSync.question('Your answer is: ') .toLowerCase();
-    if (answer === "no") {
-        console.log("Correct!");
-        console.log(`Congratulations, ${name}`)
-        return false;
-    }
-    else {
-        console.log(`'${answer}' is wrong answer ;(. Correct answer was 'no'.`),
-        console.log(`Let's try again, ${name}`);
-        return false;
-    }
-}   
+console.log(`Congratulations, ${name}!`);
