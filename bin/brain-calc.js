@@ -1,3 +1,4 @@
 #!/usr/bin/env node
-import { startGame, playRound } from '../src/index.js';
+import { startGame } from '../src/index.js';
+import { playRound } from '../src/brain-calc.js';
 startGame();
